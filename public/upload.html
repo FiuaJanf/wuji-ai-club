@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>上传作品展示材料｜无界 AI 校园黑客松</title>
+  <meta name="description" content="参赛队伍补充或更新作品展示材料：界面截图、作品介绍、体验链接。">
+  <meta name="theme-color" content="#061226">
+  <link rel="icon" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="nav"></header>
+
+  <main class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Submit</span>
+      <h1>上传作品展示材料</h1>
+      <p>桌面程序、小程序、本地脚本……有些作品很难用一个链接展示。花几分钟填一下下面的表单，让更多人看到你们做的东西。带 <b style="color:var(--gold)">*</b> 的为必填项。</p>
+    </div>
+  </main>
+
+  <section class="wrap" style="padding-bottom: 90px;">
+    <div class="notice" id="mode-note" hidden></div>
+
+    <form class="panel" id="upload-form" novalidate>
+      <h2>1. 选择队伍</h2>
+      <p class="hint">在参赛名单里找到自己的队伍。</p>
+      <div class="field full team-pick">
+        <label for="team-search">队伍名称 <i>*</i></label>
+        <input class="input" id="team-search" type="text" placeholder="输入队名或队员姓名搜索" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="team-list" aria-autocomplete="list">
+        <div class="team-list" id="team-list" role="listbox" aria-label="参赛队伍"></div>
+        <div class="team-info" id="team-info"></div>
+        <small id="team-error" class="error-text"></small>
+      </div>
+      <div class="field full" id="update-wrap" hidden>
+        <label for="update-of">本次提交是</label>
+        <select class="input" id="update-of"></select>
+        <small>选择已有作品会覆盖它在展示页上的介绍和截图；选择「新增」则作为队伍的另一个作品展示。</small>
+      </div>
+
+      <div class="preview-block" id="preview-block" hidden>
+        <div class="preview-col">
+          <h3 class="preview-title">你们目前在展示页的样子</h3>
+          <p class="preview-hint">这是现在网站上展示的效果，对照着修改下面的表单即可。点击卡片可查看详情。</p>
+          <div class="works-grid preview-grid" id="preview-current"></div>
+        </div>
+        <div class="preview-col">
+          <h3 class="preview-title">修改后效果预览</h3>
+          <p class="preview-hint">边填边看效果，提交并审核通过后就会这样展示。</p>
+          <div class="works-grid preview-grid" id="preview-live"></div>
+        </div>
+      </div>
+
+      <h2 style="margin-top: 30px;">2. 作品信息</h2>
+      <p class="hint">写给别人看：它解决什么问题，怎么用。</p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="title">作品名称 <i>*</i></label>
+          <input class="input" id="title" type="text" maxlength="60" placeholder="例如：狮山食光">
+        </div>
+        <div class="field">
+          <label for="tagline">一句话介绍 <i>*</i></label>
+          <input class="input" id="tagline" type="text" maxlength="100" placeholder="例如：华农校园美食地图与饭点决策工具">
+        </div>
+        <div class="field full">
+          <label for="summary">详细介绍</label>
+          <textarea class="input" id="summary" maxlength="1500" placeholder="作品解决了什么问题、为谁而做、有哪些亮点……"></textarea>
+          <small><span id="summary-count">0</span> / 1500</small>
+        </div>
+        <div class="field">
+          <label for="highlights">核心功能与亮点 <small>（每行一条）</small></label>
+          <textarea class="input" id="highlights" maxlength="1200" placeholder="智能推荐：按忌口和预算过滤&#10;拥挤雷达：预测未来 3 小时排队情况"></textarea>
+        </div>
+        <div class="field">
+          <label for="stack">技术实现 / 关键词 <small>（用逗号分隔）</small></label>
+          <textarea class="input" id="stack" maxlength="400" placeholder="例如：Next.js, TypeScript, Tailwind"></textarea>
+        </div>
+        <div class="field full">
+          <label for="members">队员</label>
+          <input class="input" id="members" type="text" maxlength="240" placeholder="用逗号分隔">
+        </div>
+      </div>
+
+      <h2 style="margin-top: 30px;">3. 体验方式</h2>
+      <p class="hint">都是选填。只能在本机或校园网访问的地址，请在「访问说明」里写清楚。</p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="link-demo">在线体验地址</label>
+          <input class="input" id="link-demo" type="url" maxlength="300" placeholder="https://">
+        </div>
+        <div class="field">
+          <label for="link-repo">开源仓库地址</label>
+          <input class="input" id="link-repo" type="url" maxlength="300" placeholder="https://github.com/…">
+        </div>
+        <div class="field">
+          <label for="link-video">演示视频链接</label>
+          <input class="input" id="link-video" type="url" maxlength="300" placeholder="B 站 / 抖音等视频链接">
+        </div>
+        <div class="field">
+          <label for="access-note">访问说明</label>
+          <input class="input" id="access-note" type="text" maxlength="100" placeholder="例如：仅限校园网访问 / 需要登录">
+        </div>
+      </div>
+
+      <h2 style="margin-top: 30px;">4. 界面截图</h2>
+      <p class="hint">最多 8 张，第一张会作为封面。图片会在你的浏览器里压缩后提交，不会上传原图。</p>
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="选择或拖拽截图">
+        <b>点击选择图片</b>，或把截图拖到这里<br><span style="font-size:13px">支持 JPG / PNG / WebP，单张不超过 15 MB</span>
+      </div>
+      <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" multiple hidden>
+      <div class="shots" id="shots"></div>
+
+      <label class="consent" style="display:flex;gap:10px;align-items:flex-start;margin-top:24px;font-size:14.5px;color:#d5e0f2;cursor:pointer;">
+        <input type="checkbox" id="consent" style="width:18px;height:18px;margin-top:4px;accent-color:#37d592;">
+        <span>我确认以上内容由本队伍提供，并同意无界 AI 在活动展示与招新宣传中使用这些材料。</span>
+      </label>
+
+      <div class="form-actions">
+        <button class="btn btn-primary btn-lg" type="submit" id="submit-btn">提交</button>
+        <small id="submit-hint"></small>
+      </div>
+      <div class="error-text" id="error" role="alert"></div>
+    </form>
+
+    <div class="panel result" id="result" hidden></div>
+  </section>
+
+  <script defer src="data/site.config.js"></script>
+  <script defer src="data/teams.js"></script>
+  <script defer src="data/works.js"></script>
+  <script defer src="data/nova.js"></script>
+  <script defer src="assets/js/core.js"></script>
+  <script defer src="assets/js/upload.js"></script>
+</body>
+</html>

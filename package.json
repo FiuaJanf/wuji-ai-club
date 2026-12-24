@@ -1,0 +1,13 @@
+{
+  "name": "wuji-hackathon-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TRAE on Campus @华中农业大学 AI Coding Hackathon 活动与作品展示站（含作品上传接口）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

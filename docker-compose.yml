@@ -1,0 +1,18 @@
+services:
+  wuji-ai-club:
+    build: .
+    image: wuji-ai-club:latest
+    container_name: wuji-ai-club
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      PORT: 8000
+      UPLOAD_DIR: /data
+    volumes:
+      - wuji-data:/data
+
+volumes:
+  wuji-data:

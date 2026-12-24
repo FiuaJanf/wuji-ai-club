@@ -1,0 +1,14 @@
+.git
+.gitignore
+.dockerignore
+.env
+.env.*
+node_modules
+dist
+data
+uploads
+poster
+deploy
+README.md
+LICENSE
+*.log

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TRAE on Campus @华中农业大学 · AI Coding Hackathon｜无界 AI</title>
+  <meta name="description" content="2026 年 12 月 6 日，华中农业大学首场 AI Coding 黑客松：46 支队伍、两条赛道、4.5 小时现场开发。活动回顾、现场照片、全部参赛作品与获奖榜单。">
+  <meta name="theme-color" content="#061226">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="把「我想做……」变成「我做成了……」｜无界 AI 校园黑客松">
+  <meta property="og:description" content="华中农业大学首场 AI Coding 黑客松：活动回顾、现场照片、全部参赛作品与获奖榜单。">
+  <link rel="icon" href="assets/img/favicon.svg">
+  <link rel="preload" as="image" href="assets/img/hero-poster.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="nav"></header>
+
+  <section class="hero" id="top">
+    <div class="hero-media" id="hero-media"><img src="assets/img/hero-poster.jpg" alt="全体参赛同学在四教一楼大厅的合影" fetchpriority="high"></div>
+    <div class="wrap hero-inner" id="hero"></div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="bg-grid"></div>
+    <div class="wrap about-grid">
+      <div class="about-text" id="about-text" data-reveal></div>
+      <ol class="timeline" id="timeline" data-reveal></ol>
+    </div>
+  </section>
+
+  <section class="section alt" id="gallery">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div>
+          <span class="eyebrow">Moments</span>
+          <h2>现场瞬间</h2>
+          <p>从下午两点半开赛到晚上八点的大合影，三个教室、一整天。照片由学通社与生科院新闻部的同学拍摄。</p>
+        </div>
+      </div>
+      <div class="filters" id="gallery-filters" data-reveal></div>
+      <div class="gallery" id="gallery-grid" data-reveal></div>
+    </div>
+  </section>
+
+  <section class="section" id="works">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div>
+          <span class="eyebrow">Projects</span>
+          <h2>参赛作品</h2>
+          <p id="works-lead"></p>
+        </div>
+        <span class="nova sec-nova" id="works-nova"></span>
+      </div>
+      <div class="works-tools" data-reveal>
+        <div class="filters" id="works-filters"></div>
+        <label class="search"><span aria-hidden="true">⌕</span><input type="search" id="works-search" placeholder="搜索作品、队伍或关键词" aria-label="搜索作品"></label>
+      </div>
+      <div class="works-grid" id="works-grid"></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="awards">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div>
+          <span class="eyebrow">Awards</span>
+          <h2>获奖榜单</h2>
+          <p>评委统一汇总所有教室提交的作品材料，独立打分后取平均分，路演不加分。除名次奖外，现场还评出了最佳路演奖。</p>
+        </div>
+      </div>
+      <div id="awards-list"></div>
+    </div>
+  </section>
+
+  <section class="section" id="join">
+    <div class="glow-clip"><div class="glow" style="top: 10%; left: -200px;"></div></div>
+    <div class="wrap">
+      <div class="cta-band" id="cta-band" data-reveal></div>
+      <div class="join-grid" style="margin-top: clamp(48px, 7vw, 90px);">
+        <div class="join-text" id="join-text" data-reveal></div>
+        <div class="qr-card" id="join-card" data-reveal></div>
+      </div>
+      <div class="sticker-wall" id="stickers" data-reveal></div>
+    </div>
+  </section>
+
+  <footer id="footer"></footer>
+
+  <noscript><div class="wrap" style="padding:140px 0">本站需要启用 JavaScript 才能查看作品与照片。</div></noscript>
+
+  <script defer src="data/site.config.js"></script>
+  <script defer src="data/teams.js"></script>
+  <script defer src="data/works.js"></script>
+  <script defer src="data/gallery.js"></script>
+  <script defer src="data/nova.js"></script>
+  <script defer src="assets/js/core.js"></script>
+  <script defer src="assets/js/home.js"></script>
+</body>
+</html>
